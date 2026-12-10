@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Technical decisions
+- Admin gallery downloads use same-origin image URLs with native browser downloads, preserving originals without re-encoding.

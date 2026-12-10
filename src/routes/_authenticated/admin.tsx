@@ -3,7 +3,7 @@ import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Inbox, Briefcase, Wrench, Images, UserPlus, LogOut, Trash2, Plus, ShieldAlert } from "lucide-react";
+import { Inbox, Briefcase, Wrench, Images, UserPlus, LogOut, Trash2, Plus, ShieldAlert, Download } from "lucide-react";
 import logo from "../../assets/gbs-logo.png.asset.json";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -486,7 +486,17 @@ function Gallery() {
               <div className="p-3">
                 <div className="text-xs font-semibold text-navy">{g.category}</div>
                 {g.caption ? <div className="text-xs text-muted-foreground">{g.caption}</div> : null}
-                <button onClick={() => remove.mutate(g.id)} className="mt-2 w-full rounded-md border px-2 py-1.5 text-xs hover:border-destructive hover:text-destructive">Remove</button>
+                <div className="mt-2 flex gap-2">
+                  <a
+                    href={g.image_url}
+                    download
+                    aria-label={`Download ${g.caption ?? g.category} image`}
+                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-md border px-2 py-1.5 text-xs hover:border-navy hover:text-navy"
+                  >
+                    <Download className="h-3.5 w-3.5" /> Download
+                  </a>
+                  <button onClick={() => remove.mutate(g.id)} className="flex-1 rounded-md border px-2 py-1.5 text-xs hover:border-destructive hover:text-destructive">Remove</button>
+                </div>
               </div>
             </div>
           ))}
