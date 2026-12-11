@@ -66,11 +66,9 @@ function Counters() {
     { n: 24, suffix: "/7", label: "Operations" },
     { n: 15, suffix: "+", label: "Rapid Response Teams" },
     { n: 7, suffix: "", label: "Offices Nationwide" },
-    { n: 1200, suffix: "+", label: "Trained Officers" },
-    { n: 5000, suffix: "+", label: "Protected Properties" },
   ];
   return (
-    <div ref={ref} className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6">
+    <div ref={ref} className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
       {stats.map((s) => <Stat key={s.label} {...s} visible={visible} />)}
     </div>
   );
